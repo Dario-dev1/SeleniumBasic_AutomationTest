@@ -1,25 +1,44 @@
-﻿// See https://aka.ms/new-console-template for more information
-
-//Create a reference for Chrome browser
+﻿using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 
-ChromeDriver chromeDriver = new();
+namespace ConsoleApp1
+{
+    class Program
+    {
+        //Create a reference for Chrome browser
+        IWebDriver driver = new ChromeDriver();
+        static void Main(string[] args)
+        {
+        }
 
-IWebDriver driver = chromeDriver;
+        [SetUp]
+        public void Initialize()
+        {
+            //Go to a Google Page
+            driver.Navigate().GoToUrl("https://www.google.com");
+        }
 
-//Go to a Google Page
-driver.Navigate().GoToUrl("https://www.google.com");
+        [Test]
+        public void ExecuteTest()
+        {
+            //Make the browser full screen
+            driver.Manage().Window.Maximize();
 
-//Make the browser full screen
-driver.Manage().Window.Maximize();
+            // Find the element
+            IWebElement searchBox = driver.FindElement(By.Name("q"));
 
-// Find the element
-IWebElement searchBox = driver.FindElement(By.Name("q"));
+            //Type something in the search bar
+            searchBox.SendKeys("Este é apenas um teste");
+        }
 
-//Type something in the search bar
-searchBox.SendKeys("Este é apenas um teste");
+        [TearDown]
+        public void CloseTest()
+        {
+            // Close the browser
+            driver.Quit();
+        }
+    }
+}
 
-// Close the browser
-//
-driver.Quit();
+
